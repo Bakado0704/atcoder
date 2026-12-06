@@ -1,6 +1,6 @@
 // g++ -std=c++11 -o atcoder atcoder.cpp
 // ./atcoder
-// 2026/12/6
+// 2026/12/7
 
 #include <algorithm>
 #include <cmath>
@@ -14,32 +14,31 @@ int main() {
   string S;
   cin >> N >> K >> S;
   long long sum = 0;
-  for (long long i = 0; i < K; i++) {
+
+  for (long long remain = 0; remain < K; remain++) {
     vector<char> A;
-    long long count = 0;
-    for (long long u = 0; K * u + i < N; u++) {
-      A.push_back(S[K * u + i]);
+    for (long long i = 0; i * K + remain < N; i++) {
+      A.push_back(S[i * K + remain]);
     }
 
     if (A.size() > 1) {
-      for (long long j = 1; j < A.size(); j++) {
-        if (j == A.size() - 1) {
-          if (A[j] == 'o') {
+      int count = 0;
+      for (long long i = 1; i < A.size(); i++) {
+        if (i == A.size() - 1) {
+          if (A[i] == 'o') {
             count++;
           }
         }
-
-        if (A[j - 1] == 'o' && A[j] == '.') {
+        if (A[i] == '.' && A[i - 1] == 'o') {
           count++;
         }
       }
+      sum += count;
     } else {
       if (A[0] == 'o') {
-        count++;
+        sum += 1;
       }
     }
-
-    sum += count;
   }
 
   cout << sum << endl;
