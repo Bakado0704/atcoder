@@ -1,95 +1,94 @@
-// g++ -std=c++11 -o atcoder atcoder.cpp
+// g++ -std=c++17 -o atcoder atcoder.cpp
 // ./atcoder
 // 2026/12/5
 
 #include <algorithm>
-#include <cmath>
 #include <iostream>
+#include <queue>
 #include <vector>
 
 using namespace std;
 
+int generateX(int k) {
+  // 上
+  if (k == 0) return -1;
+  // 下
+  if (k == 1) return 1;
+  // 左
+  if (k == 2) return 0;
+  // 右
+  return 0;
+}
+
+int generateY(int k) {
+  // 上
+  if (k == 0) return 0;
+  // 下
+  if (k == 1) return 0;
+  // 左
+  if (k == 2) return -1;
+  // 右
+  return 1;
+}
+
 int main() {
   int N;
   cin >> N;
-  vector<int> A(N * N + 1);
-  vector<int> DP(N * N + 1, 100000);
-  for (int i = 1; i <= N * N; i++) {
-    cin >> A[i];
-  }
 
-  DP[1] = 1;
+  vector<vector<int>> A(N, vector<int>(N));
+  // A[i][j]における食べた最小個数
+  vector<vector<int>> dist(N, vector<int>(N, -1));
+
   for (int i = 0; i < N; i++) {
-    for (int j = 1; j <= N; j++) {
-      if (i == 0 && j == 1) {
-        continue;
-      }
-      int currentNum = i * N + j;
-      int divide = currentNum % 2;
-      int north = (i - 1) * N + j;
-      int south = (i + 1) * N + j;
-      int west = i * N + (j - 1);
-      int east = i * N + (j + 1);
-      // 現在のマスが奇数
-      if (divide == 1) {
-        if (i >= 1) {
-          if (A[currentNum] > A[north]) {
-            DP[currentNum] = min(DP[currentNum], DP[north] + 1);
-            cout << currentNum << endl;
-          }
-        }
-
-        if (i <= N - 1) {
-          if (A[currentNum] > A[south]) {
-            DP[currentNum] = min(DP[currentNum], DP[south] + 1);
-          }
-        }
-
-        if (j >= 1) {
-          if (A[currentNum] > A[west]) {
-            DP[currentNum] = min(DP[currentNum], DP[west] + 1);
-          }
-        }
-
-        if (j <= N - 1) {
-          if (A[currentNum] > A[east]) {
-            DP[currentNum] = min(DP[currentNum], DP[east] + 1);
-          }
-        }
-        // 現在のマスが偶数
-      } else {
-        if (i >= 1) {
-          if (A[currentNum] < A[north]) {
-            DP[currentNum] = min(DP[currentNum], DP[north] + 1);
-          }
-        }
-
-        if (i <= N - 1) {
-          if (A[currentNum] < A[south]) {
-            DP[currentNum] = min(DP[currentNum], DP[south] + 1);
-          }
-        }
-
-        if (j >= 1) {
-          if (A[currentNum] < A[west]) {
-            DP[currentNum] = min(DP[currentNum], DP[west] + 1);
-          }
-        }
-
-        if (j <= N - 1) {
-          if (A[currentNum] < A[east]) {
-            DP[currentNum] = min(DP[currentNum], DP[east] + 1);
-          }
-        }
-      }
+    for (int j = 0; j < N; j++) {
+      cin >> A[i][j];
     }
   }
 
-  if (DP[N * N] == 100000) {
-    cout << "-1" << endl;
-    return 0;
+  // 座標のキュー
+  queue<pair<int, int>> q;
+
+  dist[0][0] = 1;
+  q.push({0, 0});
+
+  while (!q.empty()) {
+    auto [i, j] = q.front();
+    q.pop();
+
+    for (int k = 0; k < 4; k++) {
+      int ni = i + generateX(k);
+      int nj = j + generateY(k);
+
+      // 範囲外
+      if (ni < 0 || ni >= N || nj < 0 || nj >= N) {
+        continue;
+      }
+
+      // 探索済み
+      if (dist[ni][nj] != -1) {
+        continue;
+      }
+
+      // 現在が奇数番目なら、次は小さいマス
+      if (dist[i][j] % 2 == 1) {
+        if (A[ni][nj] >= A[i][j]) {
+          continue;
+        }
+      }
+
+      // 現在が偶数番目なら、次は大きいマス
+      else {
+        if (A[ni][nj] <= A[i][j]) {
+          continue;
+        }
+      }
+
+      dist[ni][nj] = dist[i][j] + 1;
+      q.push({ni, nj});
+    }
   }
 
-  cout << DP[N * N] << endl;
+  cout << dist[N - 1][N - 1] << endl;
+
   return 0;
 }
