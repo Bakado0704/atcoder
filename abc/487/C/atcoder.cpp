@@ -1,6 +1,6 @@
 // g++ -std=c++17 -o atcoder atcoder.cpp
 // ./atcoder
-// 2026/12/5
+// 2026/12/9
 
 #include <algorithm>
 #include <iostream>
@@ -9,7 +9,7 @@
 
 using namespace std;
 
-int generateX(int k) {
+int genI(int k) {
   // 上
   if (k == 0) return -1;
   // 下
@@ -20,7 +20,7 @@ int generateX(int k) {
   return 0;
 }
 
-int generateY(int k) {
+int genJ(int k) {
   // 上
   if (k == 0) return 0;
   // 下
@@ -45,7 +45,6 @@ int main() {
     }
   }
 
-  // 座標のキュー
   queue<pair<int, int>> q;
 
   dist[0][0] = 1;
@@ -55,29 +54,27 @@ int main() {
     auto [i, j] = q.front();
     q.pop();
 
-    for (int k = 0; k < 4; k++) {
-      int ni = i + generateX(k);
-      int nj = j + generateY(k);
 
-      // 範囲外
+
+    for (int k = 0; k < 4; k++) {
+      int ni = i + genI(k);
+      int nj = j + genJ(k);
+
       if (ni < 0 || ni >= N || nj < 0 || nj >= N) {
         continue;
       }
 
-      // 探索済み
       if (dist[ni][nj] != -1) {
         continue;
       }
 
-      // 現在が奇数番目なら、次は小さいマス
+      // 元いた場所が奇数
       if (dist[i][j] % 2 == 1) {
         if (A[ni][nj] >= A[i][j]) {
           continue;
         }
-      }
-
-      // 現在が偶数番目なら、次は大きいマス
-      else {
+        // 元いた場所が偶数
+      } else {
         if (A[ni][nj] <= A[i][j]) {
           continue;
         }
