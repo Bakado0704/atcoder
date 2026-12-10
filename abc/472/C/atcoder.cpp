@@ -1,6 +1,6 @@
 // g++ -std=c++11 -o atcoder atcoder.cpp
 // ./atcoder
-// 2026/9/24
+// 2026/12/10
 
 #include <algorithm>
 #include <cmath>
@@ -13,27 +13,20 @@ int main() {
   int N, M;
   long long K;
   cin >> N >> M >> K;
-
   vector<long long> A(N);
   vector<int> ANS(N, 0);
+  for (int i = 0; i < N; i++) cin >> A[i];
+  long long currentNum = 0;
 
   for (int i = 0; i < N; i++) {
-    cin >> A[i];
-  }
-
-  long long currentSum = 0;
-
-  for (int i = 0; i < M; i++) {
-    if (currentSum + A[i] <= K) {
-      currentSum += A[i];
-      ANS[i] = 1;
+    // iがM以上の時は、引き算する
+    if (i >= M && ANS[i - M] == 1) {
+      currentNum -= A[i - M];
     }
-  }
 
-  for (int i = M; i < N; i++) {
-    currentSum -= A[i - M] * ANS[i - M];
-    if (currentSum + A[i] <= K) {
-      currentSum += A[i];
+    // 足してチェック
+    if (currentNum + A[i] <= K) {
+      currentNum += A[i];
       ANS[i] = 1;
     }
   }
