@@ -1,6 +1,6 @@
 // g++ -std=c++17 -o atcoder atcoder.cpp
 // ./atcoder
-// 2026/12/12
+// 2026/12/14
 
 #include <algorithm>
 #include <cmath>
@@ -17,28 +17,23 @@ int main() {
 
   int nNum = 0;
   for (int i = 0; i < N; i++) {
-    if (S[i] == '1') {
-      nNum++;
-    }
+    if (S[i] == '1') nNum++;
   }
 
   int maxNum = 0;
-  int currentNum = 0;
-
+  int count = 0;
   for (int i = 0; i < N; i++) {
-    if (i >= nNum) {
-      if (S[i - nNum] == '1') {
-        currentNum--;
-      }
+    if (i >= nNum && S[i - nNum] == '1') {
+      // 削除
+      count--;
     }
 
     if (S[i] == '1') {
-      currentNum++;
-      maxNum = max(maxNum, currentNum);
+      count++;
+      maxNum = max(maxNum, count);
     }
   }
 
   cout << nNum - maxNum << endl;
-
   return 0;
 }
