@@ -1,6 +1,6 @@
 // g++ -std=c++11 -o atcoder atcoder.cpp
 // ./atcoder
-// 2026/11/21
+// 2026/12/13
 
 #include <algorithm>
 #include <cmath>
@@ -11,11 +11,8 @@ using namespace std;
 
 int main() {
   int Q;
-  cin >> Q;
-
   string S, T;
-  cin >> S >> T;
-
+  cin >> Q >> S >> T;
   int N = S.size();
   int M = T.size();
 
@@ -34,24 +31,24 @@ int main() {
   for (int i = 0; i < Q; i++) {
     int L, R;
     cin >> L >> R;
-
-    if (L + M - 1 > R) {
-      cout << "No" << endl;
-      continue;
-    }
-
     L--;
     R--;
     int left = L;
     int right = R - M + 1;
+    // この時点でleftとrightが逆転していたらNG
+    if (left > right) {
+      cout << "No" << endl;
+      continue;
+    }
 
     int count = sum[right + 1] - sum[left];
     if (count > 0) {
       cout << "Yes" << endl;
+      continue;
     } else {
       cout << "No" << endl;
+      continue;
     }
   }
-
   return 0;
 }
