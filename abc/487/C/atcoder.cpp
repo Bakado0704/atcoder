@@ -1,26 +1,16 @@
 // g++ -std=c++17 -o atcoder atcoder.cpp
 // ./atcoder
-// 2026/12/9
+// 2026/12/16
 
 #include <algorithm>
 #include <iostream>
 #include <queue>
+#include <set>
 #include <vector>
 
 using namespace std;
 
-int genI(int k) {
-  // 上
-  if (k == 0) return -1;
-  // 下
-  if (k == 1) return 1;
-  // 左
-  if (k == 2) return 0;
-  // 右
-  return 0;
-}
-
-int genJ(int k) {
+int generateX(int k) {
   // 上
   if (k == 0) return 0;
   // 下
@@ -31,36 +21,40 @@ int genJ(int k) {
   return 1;
 }
 
+int generateY(int k) {
+  // 上
+  if (k == 0) return -1;
+  // 下
+  if (k == 1) return 1;
+  // 左
+  if (k == 2) return 0;
+  // 右
+  return 0;
+}
+
 int main() {
   int N;
   cin >> N;
-
-  vector<vector<int>> A(N, vector<int>(N));
-  // A[i][j]における食べた最小個数
-  vector<vector<int>> dist(N, vector<int>(N, -1));
-
+  vector<vector<int>> A(N, vector<int>(N, 0));
   for (int i = 0; i < N; i++) {
     for (int j = 0; j < N; j++) {
       cin >> A[i][j];
     }
   }
+  vector<vector<int>> dist(N, vector<int>(N, -1));
 
   queue<pair<int, int>> q;
-
   dist[0][0] = 1;
   q.push({0, 0});
 
   while (!q.empty()) {
     auto [i, j] = q.front();
     q.pop();
-
-
-
     for (int k = 0; k < 4; k++) {
-      int ni = i + genI(k);
-      int nj = j + genJ(k);
+      int ni = i + generateY(k);
+      int nj = j + generateX(k);
 
-      if (ni < 0 || ni >= N || nj < 0 || nj >= N) {
+      if (ni < 0 || ni > N - 1 || nj < 0 || nj > N - 1) {
         continue;
       }
 
@@ -68,14 +62,13 @@ int main() {
         continue;
       }
 
-      // 元いた場所が奇数
+      // 移行元のdistが奇数
       if (dist[i][j] % 2 == 1) {
-        if (A[ni][nj] >= A[i][j]) {
+        if (A[i][j] <= A[ni][nj]) {
           continue;
         }
-        // 元いた場所が偶数
       } else {
-        if (A[ni][nj] <= A[i][j]) {
+        if (A[i][j] >= A[ni][nj]) {
           continue;
         }
       }
