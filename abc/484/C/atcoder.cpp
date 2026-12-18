@@ -1,6 +1,6 @@
-// g++ -std=c++11 -o atcoder atcoder.cpp
+// g++ -std=c++17 -o atcoder atcoder.cpp
 // ./atcoder
-// 2026/11/26
+// 2026/12/18
 
 #include <algorithm>
 #include <cmath>
@@ -16,90 +16,89 @@ int main() {
   vector<int> B(N);
   for (int i = 0; i < N; i++) cin >> A[i];
   for (int i = 0; i < N; i++) cin >> B[i];
-  int diffIndex = 0;
+  int currentIndex = -1;
   for (int i = 0; i < N; i++) {
-    if (i == N - 1) {
-      if (A[i] != B[i]) {
-        cout << "No" << endl;
-        return 0;
-      } else {
-        cout << "Yes" << endl;
-        return 0;
-      }
-    }
-
     if (A[i] != B[i]) {
-      diffIndex = i;
+      currentIndex = i;
       break;
     }
   }
 
-  if (A[diffIndex + 1] == B[diffIndex]) {
-    vector<int> AA;
-    vector<int> BB;
+  if (currentIndex == -1) {
+    cout << "Yes" << endl;
+    return 0;
+  }
+
+  if (currentIndex == N - 1) {
+    cout << "No" << endl;
+    return 0;
+  }
+
+  if (A[currentIndex] == B[currentIndex + 1]) {
+    vector<int> AA(N);
+    vector<int> BB(N);
+    // Bを削除する
     AA = A;
     BB = B;
-    int removeNumA;
-    int removeNumB;
-    // Aを削除
-    removeNumA = AA[diffIndex];
-    AA.erase(AA.begin() + diffIndex);
-    // Bを削除
-    for (int j = diffIndex; j < N; j++) {
-      // AAの最後
-      if (j == N - 1) {
-        if (removeNumA == BB[j]) {
-          cout << "Yes" << endl;
-          return 0;
-        }
-      } else {
-        if (AA[j] != BB[j]) {
-          removeNumB = BB[j];
-          BB.erase(BB.begin() + j);
-          break;
-        }
+    int DiffNumA;
+    int DiffNumB;
+    DiffNumB = BB[currentIndex];
+    BB.erase(BB.begin() + currentIndex);
+    // Aを削除する
+    for (int i = currentIndex; i < N; i++) {
+      if (i == N - 1) {
+        DiffNumA = AA[i];
+        AA.erase(AA.begin() + i);
+        break;
+      }
+
+      if (AA[i] != BB[i]) {
+        DiffNumA = AA[i];
+        AA.erase(AA.begin() + i);
+        break;
       }
     }
-
-    if (AA == BB && removeNumA == removeNumB) {
+    
+    if (DiffNumA == DiffNumB && AA == BB) {
       cout << "Yes" << endl;
       return 0;
     }
   }
 
-  if (A[diffIndex] == B[diffIndex + 1]) {
-    vector<int> AA;
-    vector<int> BB;
+  if (A[currentIndex + 1] == B[currentIndex]) {
+    // Aを削除する
+    // Bを削除する
+    vector<int> AA(N);
+    vector<int> BB(N);
+    // Bを削除する
     AA = A;
     BB = B;
-    int removeNumA;
-    int removeNumB;
-    // Bを削除
-    removeNumB = BB[diffIndex];
-    BB.erase(BB.begin() + diffIndex);
-    // Aを削除
-    for (int j = diffIndex; j < N; j++) {
-      // AAの最後
-      if (j == N - 1) {
-        if (removeNumB == AA[j]) {
-          cout << "Yes" << endl;
-          return 0;
-        }
-      } else {
-        if (BB[j] != AA[j]) {
-          removeNumA = AA[j];
-          AA.erase(AA.begin() + j);
-          break;
-        }
+    int DiffNumA;
+    int DiffNumB;
+    DiffNumA = AA[currentIndex];
+    AA.erase(AA.begin() + currentIndex);
+    // Bを削除する
+    for (int i = currentIndex; i < N; i++) {
+      if (i == N - 1) {
+        DiffNumB = BB[i];
+        BB.erase(BB.begin() + i);
+        break;
+      }
+
+      if (AA[i] != BB[i]) {
+        DiffNumB = BB[i];
+        BB.erase(BB.begin() + i);
+        break;
       }
     }
 
-    if (AA == BB && removeNumA == removeNumB) {
+    if (DiffNumA == DiffNumB && AA == BB) {
       cout << "Yes" << endl;
       return 0;
     }
   }
 
+  
   cout << "No" << endl;
   return 0;
 }
