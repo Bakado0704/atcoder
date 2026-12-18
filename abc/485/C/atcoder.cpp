@@ -1,6 +1,6 @@
 // g++ -std=c++11 -o atcoder atcoder.cpp
 // ./atcoder
-// 2026/11/21
+// 2026/12/18
 
 #include <algorithm>
 #include <cmath>
@@ -13,72 +13,62 @@ int main() {
   long long N;
   cin >> N;
   vector<long long> array;
-  long long currentNum = 0;
-  long long count = 1;
-  for (long long i = 0; i < N; i++) {
-    long long A;
-    cin >> A;
+  int currentNum = 0;
+  int count = 1;
+  for (int i = 0; i < N; i++) {
+    int num;
+    cin >> num;
+
     if (i == 0) {
-      currentNum = A;
+      currentNum = num;
       continue;
     }
 
     if (i == N - 1) {
-      if (currentNum == A) {
+      if (currentNum == num) {
         count++;
         array.push_back(count);
+        break;
       } else {
         array.push_back(count);
         count = 1;
         array.push_back(count);
+        break;
+      }
+    }
+
+    if (currentNum == num) {
+      count++;
+      continue;
+    } else {
+      array.push_back(count);
+      count = 1;
+      currentNum = num;
+      continue;
+    }
+  }
+
+  for (int i = 0; i < array.size(); i++) {
+    if (i == 0) {
+      for (int j = 0; j < array[0]; j++) {
+        cout << array[0] - j << endl;
+      }
+      continue;
+    }
+
+    if (i == array.size() - 1) {
+      for (int j = 1; j <= array[i]; j++) {
+        cout << j << endl;
       }
       break;
     }
 
-    if (currentNum == A) {
-      count++;
-    } else {
-      currentNum = A;
-      array.push_back(count);
-      count = 1;
-    }
-  }
-
-  for (long long i = 0; i < array.size(); i++) {
-    if (i == 0) {
-      long long targetNum = array[i];
-      for (long long i = 0; i < targetNum; i++) {
-        cout << targetNum - i << endl;
-      }
-    } else if (i == array.size() - 1) {
-      long long targetNum = array[i];
-      for (long long i = 0; i < targetNum; i++) {
-        cout << i + 1 << endl;
-      }
-    } else {
-      long long targetNum = array[i];
-      long long halfNum = targetNum / 2;
-      long long remain = targetNum % 2;
-      // targetNumが奇数の場合
-      if (remain == 1) {
-        for (long long i = 0; i < targetNum; i++) {
-          if (i <= halfNum) {
-            cout << i + 1 << endl;
-          } else {
-            cout << targetNum - i << endl;
-          }
-        }
-        // targetNumが偶数の場合
+    for (int j = 1; j <= array[i]; j++) {
+      int divide = array[i] / 2;
+      if (j > divide) {
+        cout << array[i] - j + 1 << endl;
       } else {
-        for (long long i = 0; i < targetNum; i++) {
-          if (i < halfNum) {
-            cout << i + 1 << endl;
-          } else if (i == halfNum) {
-            cout << halfNum << endl;
-          } else {
-            cout << targetNum - i << endl;
-          }
-        }
+        cout << j << endl;
       }
     }
   }
