@@ -1,6 +1,6 @@
-// g++ -std=c++11 -o atcoder atcoder.cpp
+// g++ -std=c++17 -o atcoder atcoder.cpp
 // ./atcoder
-// 2026/11/11
+// 2026/12/19
 
 #include <algorithm>
 #include <cmath>
@@ -34,11 +34,12 @@ int main() {
     return 0;
   }
 
-  if (R - L + 1 <= K) {
+  int diff = R - L + 1;
+  if (diff <= K) {
     cout << "Yes" << endl;
+    return 0;
   } else {
     cout << "No" << endl;
+    return 0;
   }
-
-  return 0;
 }
