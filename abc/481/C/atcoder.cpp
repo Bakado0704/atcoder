@@ -1,6 +1,6 @@
 // g++ -std=c++11 -o atcoder atcoder.cpp
 // ./atcoder
-// 2026/11/30
+// 2026/12/25
 
 #include <algorithm>
 #include <iostream>
@@ -12,27 +12,26 @@ using namespace std;
 int main() {
   int Q;
   cin >> Q;
-  set<pair<string, int>> array;
-  int index = 0;
-  for (int i = 0; i < Q; i++) {
+  set<pair<string, int>> account;
+  int index = 1;
+  for (int i = 1; i <= Q; i++) {
     string query;
     cin >> query;
-    auto it = array.lower_bound({query, 0});
-    // 存在する場合
-    if (it != array.end()) {
+    auto it = account.lower_bound({query, 0});
+    if (it != account.end()) {
       if (it->first == query) {
         cout << it->second << endl;
       } else {
-        index++;
-        array.insert({query, index});
         cout << index << endl;
+        account.insert({query, index});
+        index++;
       }
-      // 存在しない場合
     } else {
-      index++;
-      array.insert({query, index});
       cout << index << endl;
+      account.insert({query, index});
+      index++;
     }
   }
+
   return 0;
 }
