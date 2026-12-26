@@ -3,7 +3,6 @@
 // 2026/12/26
 
 #include <algorithm>
-#include <cmath>
 #include <iostream>
 #include <vector>
 
@@ -12,63 +11,32 @@ using namespace std;
 int main() {
   int W;
   cin >> W;
+
   string U, B;
   cin >> U >> B;
-  vector<char> array1;
-  vector<char> array2;
-  vector<int> A;
-  for (int i = 0; i < W; i++) {
-    if (i % 2 == 0) {
-      array1.push_back(U[i]);
-      array2.push_back(B[i]);
-    } else {
-      array2.push_back(U[i]);
-      array1.push_back(B[i]);
+
+  vector<vector<int>> dp(W, vector<int>(3, -1e9));
+
+  // 最初の列
+  dp[0][0] = 0;
+
+  if (U[0] == '.') dp[0][1] = 1;
+  if (B[0] == '.') dp[0][2] = 1;
+
+  for (int i = 1; i < W; i++) {
+    // 置かない
+    dp[i][0] = max({dp[i - 1][0], dp[i - 1][1], dp[i - 1][2]});
+
+    // 上に置く
+    if (U[i] == '.') {
+      dp[i][1] = max(dp[i - 1][0], dp[i - 1][2]) + 1;
+    }
+
+    // 下に置く
+    if (B[i] == '.') {
+      dp[i][2] = max(dp[i - 1][0], dp[i - 1][1]) + 1;
     }
   }
 
-  for (int i = 0; i < W; i++) {
-    if (array1[i] == '#' && array2[i] == '#') {
-      A.push_back(i);
-    }
-  }
-
-  int maxNum = 0;
-  if (A.size() > 0) {
-    int startNum = 0;
-    int endNum = A[0];
-    for (int i = 0; i <= A.size(); i++) {
-      if (i == A.size()) {
-        endNum = W;
-      } else {
-        endNum = A[i];
-      }
-
-      int array1Num = 0;
-      int array2Num = 0;
-
-      for (int j = startNum; j < endNum; j++) {
-        if (array1[j] == '.') array1Num++;
-        if (array2[j] == '.') array2Num++;
-      }
-
-      maxNum += max(array1Num, array2Num);
-
-      startNum = endNum + 1;
-    }
-  } else {
-    int array1Num = 0;
-    int array2Num = 0;
-
-    for (int i = 0; i < W; i++) {
-      if (array1[i] == '.') array1Num++;
-      if (array2[i] == '.') array2Num++;
-    }
-
-    maxNum += max(array1Num, array2Num);
-  }
-
-  cout << maxNum << endl;
-
-  return 0;
+  cout << max({dp[W - 1][0], dp[W - 1][1], dp[W - 1][2]}) << endl;
 }
