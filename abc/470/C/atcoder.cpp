@@ -1,6 +1,6 @@
 // g++ -std=c++17 -o atcoder atcoder.cpp
 // ./atcoder
-// 2026/12/13
+// 2026/12/26
 
 #include <algorithm>
 #include <cmath>
@@ -13,31 +13,28 @@ using namespace std;
 int main() {
   int N, Q;
   cin >> N >> Q;
-
   vector<int> A(N, 0);
-  set<int> s;
-
+  set<int> S;
   int ans = 0;
+  for (int i = 0; i < Q; i++) {
+    int num;
+    cin >> num;
+    if (num == 1) {
+      int query;
+      cin >> query;
+      query--;
+      
+      ans ^= A[query];
+      A[query]++;
+      ans ^= A[query];
 
-  for (int q = 0; q < Q; q++) {
-    int type;
-    cin >> type;
+      cout << ans << endl;
 
-    if (type == 1) {
-      int x;
-      cin >> x;
-      x--;
-
-      ans ^= A[x];
-      A[x]++;
-      ans ^= A[x];
-
-      s.insert(x);
-
+      S.insert(query);
     } else {
-      auto it = s.begin();
+      auto it = S.begin();
 
-      while (it != s.end()) {
+      while (it != S.end()) {
         int i = *it;
 
         ans ^= A[i];
@@ -45,13 +42,15 @@ int main() {
         ans ^= A[i];
 
         if (A[i] == 0) {
-          it = s.erase(it);
+          it = S.erase(it);
         } else {
           it++;
         }
       }
-    }
 
-    cout << ans << endl;
+      cout << ans << endl;
+    }
   }
+
+  return 0;
 }
