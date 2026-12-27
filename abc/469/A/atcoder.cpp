@@ -1,6 +1,6 @@
 // g++ -std=c++17 -o atcoder atcoder.cpp
 // ./atcoder
-// 2026/12/26
+// 2026/12/27
 
 #include <algorithm>
 #include <cmath>

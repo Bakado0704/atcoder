@@ -1,6 +1,6 @@
 // g++ -std=c++17 -o atcoder atcoder.cpp
 // ./atcoder
-// 2026/12/27
+// 2026/12/28
 
 #include <algorithm>
 #include <iostream>
@@ -15,28 +15,25 @@ int main() {
   string U, B;
   cin >> U >> B;
 
-  vector<vector<int>> dp(W, vector<int>(3, 0));
-
+  // 状態・i番目
+  vector<vector<int>> dp(3, vector<int>(W, 0));
   dp[0][0] = 0;
-  if (U[0] == '.') dp[0][1] = 1;
-  if (B[0] == '.') dp[0][2] = 1;
+  if (U[0] == '.') dp[1][0] = 1;
+  if (B[0] == '.') dp[2][0] = 1;
 
   for (int i = 1; i < W; i++) {
-    // あえて置かないケース
-    dp[i][0] = max({dp[i - 1][0], dp[i - 1][1], dp[i - 1][2]});
+    dp[0][i] = max({dp[0][i - 1], dp[1][i - 1], dp[2][i - 1]});
 
-    // 上に置く場合
     if (U[i] == '.') {
-      dp[i][1] = max(dp[i - 1][0], dp[i - 1][2]) + 1;
+      dp[1][i] = max(dp[0][i - 1], dp[2][i - 1]) + 1;
     }
 
-    // 下に置く場合
     if (B[i] == '.') {
-      dp[i][2] = max(dp[i - 1][0], dp[i - 1][1]) + 1;
+      dp[2][i] = max(dp[0][i - 1], dp[1][i - 1]) + 1;
     }
   }
 
-  cout << max({dp[W - 1][0], dp[W - 1][1], dp[W - 1][2]}) << endl;
+  cout << max({dp[0][W - 1], dp[1][W - 1], dp[2][W - 1]}) << endl;
 
   return 0;
 }
