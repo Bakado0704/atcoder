@@ -12,7 +12,6 @@ int main() {
   string S;
   cin >> N >> S;
 
-  // ハズレの番号を入れる
   vector<int> A;
 
   for (int i = 0; i < N; i++) {
@@ -21,13 +20,12 @@ int main() {
     }
   }
 
-  for (int k = 1; k <= N; k++) {
-    if (k <= A.size()) {
-      cout << A[k - 1] << endl;
+  for (int i = 1; i <= N; i++) {
+    if (i <= A.size()) {
+      cout << A[i - 1] << endl;
     } else {
       cout << N << endl;
     }
   }
-
   cout << endl;
 }
