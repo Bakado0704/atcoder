@@ -1,6 +1,6 @@
 // g++ -std=c++17 -o atcoder atcoder.cpp
 // ./atcoder
-// 2026/12/27
+// 2027/1/1
 
 #include <algorithm>
 #include <cmath>
@@ -10,6 +10,8 @@
 using namespace std;
 
 int main() {
-  int A, B, X, Y;
+  int N, K;
+  cin >> N >> K;
+  cout << N - K + 1 << endl;
   return 0;
 }
